@@ -1,1 +1,226 @@
-# UTS-AVD-Muhammad-Kevin-Athfalyuna_2509116058_KelasB
+Nama : Muhammad Kevin Athfalyuna
+Kelas : SistemInformasi B
+
+
+## Latar Belakang
+
+Perkembangan teknologi informasi membuat analisis data menjadi semakin penting dalam membantu pengambilan keputusan bisnis. Salah satu bidang yang banyak memanfaatkan analisis data adalah industri otomotif, khususnya penjualan mobil bekas. Harga mobil bekas dipengaruhi oleh berbagai faktor seperti tahun produksi, jarak tempuh, jenis bahan bakar, transmisi, dan merek kendaraan.
+
+Melalui Exploratory Data Analysis (EDA), data dapat dianalisis untuk menemukan pola, tren, serta insight yang berguna bagi penjual maupun pembeli mobil bekas. Analisis dilakukan menggunakan Python dan divisualisasikan menggunakan Tableau agar lebih mudah dipahami.
+
+Dataset yang digunakan berasal dari Kaggle dengan tema *Car Price Prediction*.
+
+
+## Tujuan Analisis
+
+- Mengetahui distribusi harga mobil bekas.
+- Mengetahui merek mobil yang paling banyak dijual.
+- Mengetahui komposisi jenis bahan bakar kendaraan.
+- Mengetahui hubungan tahun kendaraan dan kilometer terhadap harga mobil.
+- Membuat dashboard interaktif menggunakan Tableau.
+
+
+## Business Understanding
+
+### Permasalahan Bisnis
+- Mobil apa yang paling banyak dijual?
+- Faktor apa yang memengaruhi harga mobil?
+- Bagaimana distribusi harga mobil bekas?
+- Jenis bahan bakar apa yang paling dominan?
+
+### Tujuan Bisnis
+- Membantu memahami kondisi pasar mobil bekas.
+- Membantu pengambilan keputusan penjualan dan pembelian kendaraan.
+- Memberikan insight berdasarkan data kendaraan.
+
+
+# EXPLORATORY DATA ANALYSIS (EDA)
+
+## Data Understanding
+
+Dataset yang digunakan adalah **Car Details v3** yang memiliki:
+- 8128 baris data
+- 13 kolom
+
+### Informasi Dataset
+
+```python
+df.info()
+```
+
+### Hasil
+- Dataset memiliki tipe data integer, float, dan object.
+- Terdapat beberapa missing value pada kolom mileage, engine, max_power, torque, dan seats.
+
+
+
+### Statistik Deskriptif
+
+```python
+df.describe()
+```
+
+### Insight Statistik Deskriptif
+
+- Rata-rata harga mobil berada pada kisaran menengah.
+- Harga maksimum mencapai 10 juta sehingga terdapat outlier.
+- Mayoritas kendaraan memiliki 5 kursi.
+- Tahun kendaraan didominasi mobil keluaran 2010 ke atas.
+
+---
+
+## 2.2 Data Preparation
+
+### Cek Missing Value
+
+```python
+df.isnull().sum()
+```
+
+### Insight Missing Value
+
+- Kolom mileage, engine, max_power, torque, dan seats memiliki missing value sekitar 2–3%.
+- Sebagian besar kolom lainnya tidak memiliki data kosong.
+
+---
+
+### Cek Duplicate Data
+
+```python
+df.duplicated().sum()
+```
+
+### Insight Duplicate Data
+
+- Terdapat beberapa data duplikat pada dataset.
+- Data duplikat dapat memengaruhi hasil analisis sehingga perlu diperhatikan.
+
+---
+
+### Cek Outlier
+
+```python
+numeric_cols = ['year','selling_price','km_driven','seats']
+
+for col in numeric_cols:
+    Q1 = df[col].quantile(0.25)
+    Q3 = df[col].quantile(0.75)
+    IQR = Q3 - Q1
+
+    lower = Q1 - 1.5 * IQR
+    upper = Q3 + 1.5 * IQR
+
+    outliers = df[(df[col] < lower) | (df[col] > upper)]
+
+    print(col, len(outliers))
+```
+
+### Insight Outlier
+
+- Kolom selling_price memiliki outlier cukup tinggi.
+- Kolom seats memiliki persentase outlier terbesar.
+- Outlier menunjukkan adanya kendaraan premium atau kendaraan khusus.
+
+---
+
+## 2.3 Visualisasi Data
+
+### 1. Top 10 Brand Mobil
+
+Visualisasi menggunakan bar chart.
+
+#### Insight
+- Maruti menjadi brand mobil paling dominan.
+- Hyundai berada di posisi kedua.
+- Pasar mobil bekas didominasi mobil ekonomis.
+
+---
+
+### 2. Komposisi Jenis Bahan Bakar
+
+Visualisasi menggunakan pie chart.
+
+#### Insight
+- Diesel mendominasi lebih dari setengah total kendaraan.
+- Petrol berada di posisi kedua.
+- CNG dan LPG memiliki jumlah sangat sedikit.
+
+---
+
+### 3. Distribusi Harga Mobil
+
+Visualisasi menggunakan histogram.
+
+#### Insight
+- Sebagian besar mobil berada pada rentang harga menengah.
+- Terdapat beberapa mobil premium dengan harga sangat tinggi.
+
+---
+
+### 4. Hubungan Tahun Mobil dan Harga
+
+Visualisasi menggunakan scatter plot.
+
+#### Insight
+- Mobil dengan tahun lebih baru cenderung memiliki harga lebih tinggi.
+- Harga kendaraan menurun seiring usia kendaraan.
+
+---
+
+### 5. Hubungan Kilometer dan Harga
+
+Visualisasi menggunakan scatter plot.
+
+#### Insight
+- Mobil dengan kilometer rendah memiliki harga lebih tinggi.
+- Harga kendaraan cenderung turun ketika kilometer meningkat.
+
+---
+
+## 2.4 Dashboard
+
+Dashboard dibuat menggunakan Tableau dengan beberapa visualisasi utama:
+- Top 10 Brand Mobil
+- Komposisi Jenis Bahan Bakar
+- Distribusi Harga Mobil
+- Tahun vs Harga
+- Kilometer vs Harga
+
+Dashboard dilengkapi filter interaktif seperti:
+- Brand
+- Fuel
+- Transmission
+- Seller Type
+
+### Manfaat Dashboard
+- Mempermudah pengguna memahami data.
+- Membantu analisis pasar mobil bekas secara interaktif.
+- Mendukung pengambilan keputusan berdasarkan data.
+
+---
+
+## 2.5 Hasil Analisis
+
+Hasil analisis menunjukkan bahwa:
+- Maruti menjadi brand paling dominan.
+- Diesel merupakan jenis bahan bakar paling banyak digunakan.
+- Harga mobil dipengaruhi oleh tahun kendaraan dan kilometer.
+- Mobil baru dengan kilometer rendah memiliki harga lebih tinggi.
+- Dataset memiliki beberapa outlier pada harga mobil premium.
+
+---
+
+# BAB III  
+# PENUTUP
+
+## 3.1 Kesimpulan
+
+Exploratory Data Analysis (EDA) berhasil memberikan insight mengenai kondisi pasar mobil bekas berdasarkan data yang dianalisis. Faktor utama yang memengaruhi harga mobil adalah tahun kendaraan dan jarak tempuh. Dashboard Tableau membantu visualisasi data menjadi lebih mudah dipahami dan interaktif.
+
+---
+
+## 3.2 Saran
+
+- Dataset dapat dikembangkan dengan menambahkan lokasi kendaraan.
+- Analisis lanjutan dapat dilakukan menggunakan machine learning.
+- Dashboard dapat ditingkatkan dengan fitur prediksi harga mobil.
